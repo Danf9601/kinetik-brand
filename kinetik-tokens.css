@@ -1,0 +1,91 @@
+/* ============================================================
+   KINETIK STUDIO — DESIGN TOKENS v1.0
+   AI agents that run your business.
+   Midnight Pro · dark-first · glassmorphism · cyan accent
+   Aligned to Foundations Spec v1.0
+   ============================================================ */
+
+:root {
+  /* ---- Primitives · gray ramp ---- */
+  --gray-950:#050507; --gray-900:#0A0A0F; --gray-850:#0F0F15; --gray-800:#14141B;
+  --gray-700:#1C1C25; --gray-600:#2A2A36; --gray-500:#3F3F4D; --gray-400:#5A5A6B;
+  --gray-300:#8B8B9E; --gray-200:#B6B6C5; --gray-100:#E2E2EA; --gray-50:#F4F4F8;
+
+  /* ---- Primitives · cyan (brand) ---- */
+  --cyan-900:#083344; --cyan-600:#0891B2; --cyan-500:#06B6D4;
+  --cyan-400:#22D3EE; /* marca */ --cyan-300:#67E8F9; --cyan-50:#ECFEFF;
+
+  /* ---- Primitives · states ---- */
+  --emerald-400:#34D399; --amber-400:#FBBF24; --red-400:#F87171;
+
+  /* ---- Semantic · color (Dark) ---- */
+  --color-bg-base:        var(--gray-950); /* #050507 */
+  --color-bg-surface:     var(--gray-900); /* #0A0A0F */
+  --color-bg-raised:      var(--gray-800); /* #14141B */
+  --color-bg-overlay:     var(--gray-850); /* #0F0F15 */
+  --color-glass-fill:     rgb(255 255 255 / 0.06);
+  --color-glass-stroke:   rgb(255 255 255 / 0.12);
+  --color-border-default: rgb(255 255 255 / 0.12);
+  --color-border-subtle:  rgb(255 255 255 / 0.08);
+  --color-border-focus:   var(--cyan-400);
+  --color-text-primary:   var(--gray-50);
+  --color-text-secondary: var(--gray-300);
+  --color-text-tertiary:  var(--gray-400);
+  --color-text-accent:    var(--cyan-400);
+  --color-text-on-accent: var(--gray-950);
+  --color-accent-default: var(--cyan-400);
+  --color-accent-hover:   var(--cyan-300);
+  --color-accent-muted:   var(--cyan-900);
+  --color-state-success:  var(--emerald-400);
+  --color-state-warning:  var(--amber-400);
+  --color-state-danger:   var(--red-400);
+
+  /* ---- Typography ---- */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-sans:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Space Mono', ui-monospace, monospace;
+  /* scale (size/line) — Space Grotesk has no SemiBold: use Medium/Bold */
+  --text-display-2xl: 64px;  --leading-display-2xl: 72px;  /* Hero · ls -2% */
+  --text-display-xl:  48px;  --leading-display-xl:  56px;  /* -2% */
+  --text-heading-lg:  32px;  --leading-heading-lg:  40px;  /* -1% */
+  --text-heading-md:  24px;  --leading-heading-md:  32px;  /* -1% */
+  --text-heading-sm:  20px;  --leading-heading-sm:  28px;  /* -0.5% */
+  --text-body-lg:     18px;  --leading-body-lg:     28px;
+  --text-body-md:     16px;  --leading-body-md:     24px;
+  --text-body-sm:     14px;  --leading-body-sm:     20px;
+  --text-label-md:    14px;  --text-label-sm:       12px;  /* +0.2% */
+  --text-caption:     12px;  --text-code-md:        14px;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
+  --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px;
+  --space-16:64px; --space-20:80px; --space-24:96px;
+
+  /* ---- Radius ---- */
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px; /* default componentes */
+  --radius-xl:24px; --radius-full:999px;
+
+  /* ---- Border width ---- */
+  --border-width-thin:1px; --border-width-medium:2px;
+
+  /* ---- Elevation (afinada para fondo oscuro) ---- */
+  --elevation-sm: 0 1px 2px rgb(0 0 0 / 0.40), 0 1px 3px rgb(0 0 0 / 0.25);
+  --elevation-md: 0 2px 4px rgb(0 0 0 / 0.35), 0 6px 12px -2px rgb(0 0 0 / 0.35);
+  --elevation-lg: 0 4px 8px rgb(0 0 0 / 0.35), 0 16px 32px -6px rgb(0 0 0 / 0.45);
+  --elevation-xl: 0 8px 16px rgb(0 0 0 / 0.40), 0 32px 64px -12px rgb(0 0 0 / 0.55);
+  --glow-accent:  0 0 24px rgb(34 211 238 / 0.35);
+  --glass-blur:   24px;
+
+  /* ---- Motion ---- */
+  --dur-fast:150ms; --dur-base:250ms; --dur-slow:400ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-out:      cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Canonical glass recipe */
+.k-glass{
+  background: var(--color-glass-fill);
+  border: 1px solid var(--color-glass-stroke);
+  backdrop-filter: blur(var(--glass-blur));
+  border-radius: var(--radius-lg);
+}

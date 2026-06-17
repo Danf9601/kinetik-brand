@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinetik Studio — Brand Manual & Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --g950:#050507;--g900:#0A0A0F;--g850:#0F0F15;--g800:#14141B;--g700:#1C1C25;--g600:#2A2A36;
+    --g500:#3F3F4D;--g400:#5A5A6B;--g300:#8B8B9E;--g200:#B6B6C5;--g100:#E2E2EA;--g50:#F4F4F8;
+    --cyan900:#083344;--cyan600:#0891B2;--cyan500:#06B6D4;--cyan400:#22D3EE;--cyan300:#67E8F9;--cyan50:#ECFEFF;
+    --emerald:#34D399;--amber:#FBBF24;--red:#F87171;
+    --glass-fill:rgba(255,255,255,.06);--glass-stroke:rgba(255,255,255,.12);
+    --border:rgba(255,255,255,.12);--border-subtle:rgba(255,255,255,.08);
+    --fd:'Space Grotesk','Inter',sans-serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;
+    --glow:0 0 24px rgba(34,211,238,.35);
+    --el-md:0 2px 4px rgba(0,0,0,.35),0 6px 12px -2px rgba(0,0,0,.35);
+    --el-lg:0 4px 8px rgba(0,0,0,.35),0 16px 32px -6px rgba(0,0,0,.45);
+    --ease:cubic-bezier(.2,0,0,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--fb);color:var(--g50);background:var(--g950);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  section{padding:80px 0;border-top:1px solid var(--border-subtle)}
+  .eyebrow{font-family:var(--fm);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan400);font-weight:500;margin-bottom:14px}
+  .sec-title{font-size:32px;margin-bottom:8px}
+  .sec-sub{color:var(--g300);font-size:18px;max-width:640px;margin-bottom:40px}
+  .glass{background:var(--glass-fill);border:1px solid var(--glass-stroke);backdrop-filter:blur(24px);border-radius:16px}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;padding:104px 0 96px;border:0;background:radial-gradient(1200px 480px at 78% -10%,rgba(34,211,238,.16),transparent 60%),radial-gradient(800px 420px at 0% 110%,rgba(34,211,238,.06),transparent 60%),var(--g950)}
+  .hero .wrap{position:relative;z-index:1}
+  .hero-logo{margin-bottom:40px}
+  .hero-tag{font-family:var(--fm);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan400);margin-bottom:24px}
+  .hero h1{font-size:64px;line-height:1.02;margin-bottom:20px;letter-spacing:-.03em}
+  .hero h1 .c{color:var(--cyan400)}
+  .hero p{font-size:20px;color:var(--g300);max-width:580px}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--emerald);margin-right:8px;box-shadow:0 0 8px var(--emerald)}
+  .badge-glass{display:inline-flex;align-items:center;font-family:var(--fm);font-size:12px;letter-spacing:.06em;padding:7px 14px;border-radius:999px;background:var(--glass-fill);border:1px solid var(--glass-stroke);color:var(--g200);margin-bottom:28px}
+
+  /* color */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .sw{border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--g800)}
+  .sw .chip{height:80px}
+  .sw .meta{padding:10px 12px}
+  .sw .name{font-weight:600;font-size:13px;color:var(--g50)}
+  .sw .alias{font-size:11px;color:var(--g400)}
+  .sw .hex{font-family:var(--fm);font-size:11px;color:var(--g300);text-transform:uppercase;margin-top:2px}
+  .grp-title{font-family:var(--fm);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--g400);margin:28px 0 12px}
+  .ramp{display:flex;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+  .ramp div{flex:1;height:48px;display:flex;align-items:flex-end;justify-content:center;font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.6);padding-bottom:3px}
+
+  /* type */
+  .type-row{display:flex;align-items:baseline;gap:24px;padding:16px 0;border-bottom:1px solid var(--border-subtle);flex-wrap:wrap}
+  .type-row .label{font-family:var(--fm);font-size:11px;color:var(--g400);width:140px;flex-shrink:0;text-transform:uppercase;letter-spacing:.08em}
+  .ty-2xl{font-family:var(--fd);font-size:56px;font-weight:700;letter-spacing:-.03em}
+  .ty-xl{font-family:var(--fd);font-size:40px;font-weight:700;letter-spacing:-.02em}
+  .ty-lg{font-family:var(--fd);font-size:32px;font-weight:500;letter-spacing:-.01em}
+  .ty-md{font-family:var(--fd);font-size:24px;font-weight:500}
+  .ty-body{font-family:var(--fb);font-size:18px}
+  .ty-mono{font-family:var(--fm);font-size:14px;color:var(--cyan300)}
+  .font-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px}
+  .font-card{background:var(--g800);border:1px solid var(--border);border-radius:12px;padding:24px}
+  .font-card .big{font-size:48px;line-height:1;margin-bottom:12px;color:var(--g50)}
+  .font-card .nm{font-weight:600}
+  .font-card .role{color:var(--g400);font-size:13px;margin-top:2px}
+
+  /* logo */
+  .logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .logo-box{border:1px solid var(--border);border-radius:14px;padding:36px;display:flex;align-items:center;justify-content:center;min-height:150px}
+  .logo-box.base{background:var(--g950)}
+  .logo-box.surface{background:var(--g900)}
+  .logo-box.light{background:#F4F4F8}
+  .logo-cap{font-size:12px;color:var(--g400);margin-top:10px;font-family:var(--fm);text-transform:uppercase;letter-spacing:.06em}
+  .dont{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:24px}
+  .dont div{border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--g800);font-size:13px;color:var(--g200)}
+  .dont .x{color:var(--red);font-weight:700;margin-right:6px}
+
+  /* components */
+  .board{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--g800);border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:var(--el-md)}
+  .btn{font-family:var(--fb);font-weight:600;font-size:14px;border-radius:12px;padding:11px 18px;border:0;cursor:pointer;transition:all var(--ease) .2s}
+  .btn-primary{background:var(--cyan400);color:var(--g950)}
+  .btn-primary:hover{background:var(--cyan300);box-shadow:var(--glow)}
+  .btn-secondary{background:var(--glass-fill);border:1px solid var(--glass-stroke);color:var(--g50)}
+  .btn-secondary:hover{background:var(--g700);border-color:var(--border)}
+  .btn-ghost{background:transparent;color:var(--g200)}
+  .btn-ghost:hover{background:var(--glass-fill)}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--fm);font-size:12px;font-weight:500;padding:5px 11px;border-radius:999px;letter-spacing:.04em}
+  .badge-accent{background:var(--cyan900);color:var(--cyan300)}
+  .badge-glassb{background:var(--glass-fill);border:1px solid var(--glass-stroke);color:var(--g200)}
+  .stat{font-family:var(--fd);font-size:48px;font-weight:700;line-height:1;color:var(--cyan400)}
+  .stat-label{color:var(--g300);font-size:14px;margin-top:6px}
+  .input{width:100%;padding:11px 14px;border:1px solid var(--glass-stroke);background:var(--glass-fill);border-radius:12px;font-family:var(--fb);font-size:15px;margin-top:8px;color:var(--g50)}
+  .input::placeholder{color:var(--g400)}
+  .input:focus{outline:none;border:1.5px solid var(--cyan400);box-shadow:0 0 0 3px rgba(34,211,238,.25)}
+
+  /* elevation demo */
+  .el-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .el-tile{background:var(--g800);border:1px solid var(--border);border-radius:12px;height:90px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;color:var(--g300)}
+
+  /* voice */
+  .voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .voice-card{background:var(--g800);border:1px solid var(--border);border-radius:14px;padding:24px}
+  .voice-card.yes{border-left:3px solid var(--emerald)}
+  .voice-card.no{border-left:3px solid var(--red)}
+  .voice-card h4{margin-bottom:12px}
+  .voice-card p{font-size:15px;margin-bottom:8px;color:var(--g200)}
+  .pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .pill{background:var(--glass-fill);border:1px solid var(--glass-stroke);border-radius:999px;padding:7px 15px;font-size:14px;font-weight:500;color:var(--g100)}
+
+  /* spacing */
+  .space-demo{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+  .space-demo .col{text-align:center}
+  .space-demo .bar{background:var(--cyan400);border-radius:4px;width:30px;margin:0 auto 8px}
+  .space-demo .lbl{font-family:var(--fm);font-size:11px;color:var(--g400)}
+
+  /* applications */
+  .ad{border-radius:18px;padding:38px;position:relative;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end}
+  .ad.dark{background:radial-gradient(420px 220px at 85% 8%,rgba(34,211,238,.22),transparent 62%),var(--g900);border:1px solid var(--border)}
+  .ad.accent{background:linear-gradient(135deg,#0891B2,#22D3EE)}
+  .ad h3{font-size:28px;margin:14px 0 10px;max-width:340px;line-height:1.08}
+  .ad p{color:var(--g300);max-width:320px;margin-bottom:20px;font-size:15px}
+  .ad.accent h3,.ad.accent p{color:var(--g950)}
+
+  footer{padding:48px 0;text-align:center;font-size:13px;color:var(--g400);border-top:1px solid var(--border-subtle)}
+  .mono{font-family:var(--fm)}
+  @media(max-width:760px){.logo-grid,.board,.voice-grid,.font-cards{grid-template-columns:1fr}.el-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-logo">
+      <svg width="280" height="56" viewBox="0 0 320 64" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(8,8)">
+          <rect x="13" y="11.5" width="5.5" height="25" rx="2.75" fill="#F4F4F8"/>
+          <path d="M19 24 L33.5 12.5" stroke="#22D3EE" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M19 24 L33.5 35.5" stroke="#F4F4F8" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="36.5" cy="11.5" r="2.6" fill="#67E8F9"/>
+        </g>
+        <text x="72" y="41" font-family="'Space Grotesk',sans-serif" font-size="30" font-weight="700" letter-spacing="-0.5" fill="#F4F4F8">kinetik<tspan fill="#8B8B9E" font-weight="500">&#160;studio</tspan></text>
+      </svg>
+    </div>
+    <div class="badge-glass"><span class="dot"></span>Brand Manual &amp; Design System · v1.0</div>
+    <h1>AI agents that <span class="c">run</span><br>your business.</h1>
+    <p>The identity system for Kinetik Studio — Midnight Pro, dark-first, with a cyan accent. The studio that designs, builds and operates AI agents that do real work.</p>
+  </div>
+</header>
+
+<!-- ESSENCE -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">01 · Brand essence</div>
+    <h2 class="sec-title">Movement with purpose</h2>
+    <p class="sec-sub">Kinetik = energy in motion. We don't advise from the sidelines: we implement, ship to production and scale. The brand should feel fast, technical and deeply human.</p>
+    <div class="board">
+      <div class="card">
+        <div class="badge badge-accent">Promise</div>
+        <h3 style="margin:14px 0 8px;font-weight:500">We deliver — we don't just advise.</h3>
+        <p style="color:var(--g300);font-size:15px">From idea to agent in weeks. Every piece of communication points to a measurable outcome: ROI, time and scale.</p>
+      </div>
+      <div class="card">
+        <div class="badge badge-accent">Personality</div>
+        <div class="pill-row">
+          <span class="pill">Direct</span><span class="pill">Human</span><span class="pill">Technical</span>
+          <span class="pill">Confident</span><span class="pill">In motion</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">02 · Logo</div>
+    <h2 class="sec-title">The kinetic mark</h2>
+    <p class="sec-sub">A "K" built from a steady bar and two accelerating arms: the lower one moves forward, the upper one fires the cyan spark. Stability + energy + direction.</p>
+    <div class="logo-grid">
+      <div>
+        <div class="logo-box base">
+          <svg width="240" height="48" viewBox="0 0 320 64" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(8,8)"><rect width="48" height="48" rx="12" fill="#14141B" stroke="#fff" stroke-opacity=".12"/><rect x="13" y="11.5" width="5.5" height="25" rx="2.75" fill="#F4F4F8"/><path d="M19 24 L33.5 12.5" stroke="#22D3EE" stroke-width="5.5" stroke-linecap="round"/><path d="M19 24 L33.5 35.5" stroke="#F4F4F8" stroke-width="5.5" stroke-linecap="round"/><circle cx="36.5" cy="11.5" r="2.6" fill="#67E8F9"/></g>
+            <text x="72" y="41" font-family="'Space Grotesk',sans-serif" font-size="30" font-weight="700" letter-spacing="-0.5" fill="#F4F4F8">kinetik<tspan fill="#8B8B9E" font-weight="500">&#160;studio</tspan></text>
+          </svg>
+        </div><div class="logo-cap">Primary · bg/base</div>
+      </div>
+      <div>
+        <div class="logo-box surface">
+          <svg width="240" height="48" viewBox="0 0 320 64" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(8,8)"><rect x="13" y="11.5" width="5.5" height="25" rx="2.75" fill="#F4F4F8"/><path d="M19 24 L33.5 12.5" stroke="#22D3EE" stroke-width="5.5" stroke-linecap="round"/><path d="M19 24 L33.5 35.5" stroke="#F4F4F8" stroke-width="5.5" stroke-linecap="round"/><circle cx="36.5" cy="11.5" r="2.6" fill="#67E8F9"/></g>
+            <text x="72" y="41" font-family="'Space Grotesk',sans-serif" font-size="30" font-weight="700" letter-spacing="-0.5" fill="#F4F4F8">kinetik<tspan fill="#8B8B9E" font-weight="500">&#160;studio</tspan></text>
+          </svg>
+        </div><div class="logo-cap">No tile · on surface / photo</div>
+      </div>
+      <div>
+        <div class="logo-box base">
+          <svg width="80" height="80" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="12" fill="#14141B" stroke="#fff" stroke-opacity=".12"/><rect x="13" y="11.5" width="5.5" height="25" rx="2.75" fill="#F4F4F8"/><path d="M19 24 L33.5 12.5" stroke="#22D3EE" stroke-width="5.5" stroke-linecap="round"/><path d="M19 24 L33.5 35.5" stroke="#F4F4F8" stroke-width="5.5" stroke-linecap="round"/><circle cx="36.5" cy="11.5" r="2.6" fill="#67E8F9"/></svg>
+        </div><div class="logo-cap">Mark · app icon / avatar</div>
+      </div>
+      <div>
+        <div class="logo-box light">
+          <svg width="240" height="48" viewBox="0 0 320 64" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(8,8)"><rect width="48" height="48" rx="12" fill="#0A0A0F"/><rect x="13" y="11.5" width="5.5" height="25" rx="2.75" fill="#F4F4F8"/><path d="M19 24 L33.5 12.5" stroke="#22D3EE" stroke-width="5.5" stroke-linecap="round"/><path d="M19 24 L33.5 35.5" stroke="#F4F4F8" stroke-width="5.5" stroke-linecap="round"/><circle cx="36.5" cy="11.5" r="2.6" fill="#22D3EE"/></g>
+            <text x="72" y="41" font-family="'Space Grotesk',sans-serif" font-size="30" font-weight="700" letter-spacing="-0.5" fill="#0A0A0F">kinetik<tspan fill="#5A5A6B" font-weight="500">&#160;studio</tspan></text>
+          </svg>
+        </div><div class="logo-cap">On light background (Light mode)</div>
+      </div>
+    </div>
+    <h4 style="margin:36px 0 4px;font-weight:500">Don'ts</h4>
+    <div class="dont">
+      <div><span class="x">✕</span> Don't distort or rotate the mark.</div>
+      <div><span class="x">✕</span> Don't recolor the cyan spark.</div>
+      <div><span class="x">✕</span> Don't use on low-contrast backgrounds.</div>
+      <div><span class="x">✕</span> Don't add shadows or gradients to the wordmark.</div>
+      <div><span class="x">✕</span> Don't reorder "kinetik" and "studio".</div>
+      <div><span class="x">✕</span> Clear space = height of the mark.</div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">03 · Color</div>
+    <h2 class="sec-title">Midnight + Cyan</h2>
+    <p class="sec-sub">Primitives are consumed only through semantic tokens. A dark base for technical authority; cyan #22D3EE as the single accent — use it with intent (CTA, emphasis, focus), never as filler.</p>
+
+    <div class="grp-title">Semantic · Dark</div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#050507;border-bottom:1px solid #1C1C25"></div><div class="meta"><div class="name">bg/base</div><div class="alias">gray/950</div><div class="hex">#050507</div></div></div>
+      <div class="sw"><div class="chip" style="background:#0A0A0F"></div><div class="meta"><div class="name">bg/surface</div><div class="alias">gray/900</div><div class="hex">#0A0A0F</div></div></div>
+      <div class="sw"><div class="chip" style="background:#14141B"></div><div class="meta"><div class="name">bg/raised</div><div class="alias">gray/800</div><div class="hex">#14141B</div></div></div>
+      <div class="sw"><div class="chip" style="background:#22D3EE"></div><div class="meta"><div class="name">accent/default</div><div class="alias">cyan/400</div><div class="hex">#22D3EE</div></div></div>
+      <div class="sw"><div class="chip" style="background:#67E8F9"></div><div class="meta"><div class="name">accent/hover</div><div class="alias">cyan/300</div><div class="hex">#67E8F9</div></div></div>
+      <div class="sw"><div class="chip" style="background:#F4F4F8"></div><div class="meta"><div class="name">text/primary</div><div class="alias">gray/50</div><div class="hex">#F4F4F8</div></div></div>
+      <div class="sw"><div class="chip" style="background:#8B8B9E"></div><div class="meta"><div class="name">text/secondary</div><div class="alias">gray/300</div><div class="hex">#8B8B9E</div></div></div>
+      <div class="sw"><div class="chip" style="background:#34D399"></div><div class="meta"><div class="name">success</div><div class="alias">emerald/400</div><div class="hex">#34D399</div></div></div>
+    </div>
+
+    <div class="grp-title">Primitive · gray ramp</div>
+    <div class="ramp">
+      <div style="background:#050507">950</div><div style="background:#0A0A0F">900</div><div style="background:#0F0F15">850</div><div style="background:#14141B">800</div><div style="background:#1C1C25">700</div><div style="background:#2A2A36">600</div><div style="background:#3F3F4D">500</div><div style="background:#5A5A6B">400</div><div style="background:#8B8B9E">300</div><div style="background:#B6B6C5;color:#14141B">200</div><div style="background:#E2E2EA;color:#14141B">100</div><div style="background:#F4F4F8;color:#14141B">50</div>
+    </div>
+    <div class="grp-title">Primitive · cyan ramp</div>
+    <div class="ramp">
+      <div style="background:#083344">900</div><div style="background:#0891B2">600</div><div style="background:#06B6D4">500</div><div style="background:#22D3EE;color:#083344">400</div><div style="background:#67E8F9;color:#083344">300</div><div style="background:#ECFEFF;color:#083344">50</div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">04 · Typography</div>
+    <h2 class="sec-title">Space Grotesk + Inter</h2>
+    <p class="sec-sub">Space Grotesk (Medium/Bold — no SemiBold) gives headlines a technical character; Inter keeps body copy clean; JetBrains Mono signs off data, tokens and labels.</p>
+    <div class="font-cards">
+      <div class="font-card"><div class="big" style="font-family:var(--fd);font-weight:700">Ag</div><div class="nm">Space Grotesk</div><div class="role">Display · Headings</div></div>
+      <div class="font-card"><div class="big" style="font-family:var(--fb);font-weight:600">Ag</div><div class="nm">Inter</div><div class="role">Body · UI · Labels</div></div>
+      <div class="font-card"><div class="big" style="font-family:var(--fm);color:var(--cyan300)">Ag</div><div class="nm">JetBrains Mono</div><div class="role">Code · Data · Tags</div></div>
+    </div>
+    <div class="type-row"><span class="label">Display 2XL · 64/72</span><span class="ty-2xl">Run your business</span></div>
+    <div class="type-row"><span class="label">Display XL · 48/56</span><span class="ty-xl">Agents that execute</span></div>
+    <div class="type-row"><span class="label">Heading LG · 32/40</span><span class="ty-lg">From idea to agent</span></div>
+    <div class="type-row"><span class="label">Heading MD · 24/32</span><span class="ty-md">Build &amp; integrate</span></div>
+    <div class="type-row"><span class="label">Body LG · 18/28</span><span class="ty-body">We design, build and operate custom AI agents.</span></div>
+    <div class="type-row"><span class="label">Code MD · 14/20</span><span class="ty-mono">--color-accent-default: #22D3EE;</span></div>
+  </div>
+</section>
+
+<!-- SPACING -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">05 · Spacing · Radius · Borders</div>
+    <h2 class="sec-title">4px system</h2>
+    <p class="sec-sub">All spacing is a multiple of 4 (a 1:1 match with Tailwind's native scale). Default component radius: lg = 16. Default border: 1px.</p>
+    <div class="space-demo">
+      <div class="col"><div class="bar" style="height:4px"></div><div class="lbl">4</div></div>
+      <div class="col"><div class="bar" style="height:8px"></div><div class="lbl">8</div></div>
+      <div class="col"><div class="bar" style="height:12px"></div><div class="lbl">12</div></div>
+      <div class="col"><div class="bar" style="height:16px"></div><div class="lbl">16</div></div>
+      <div class="col"><div class="bar" style="height:20px"></div><div class="lbl">20</div></div>
+      <div class="col"><div class="bar" style="height:24px"></div><div class="lbl">24</div></div>
+      <div class="col"><div class="bar" style="height:32px"></div><div class="lbl">32</div></div>
+      <div class="col"><div class="bar" style="height:48px"></div><div class="lbl">48</div></div>
+      <div class="col"><div class="bar" style="height:64px"></div><div class="lbl">64</div></div>
+      <div class="col"><div class="bar" style="height:96px"></div><div class="lbl">96</div></div>
+    </div>
+    <p style="margin-top:24px;color:var(--g300)">Radius: <span class="mono" style="color:var(--cyan300)">sm 8 · md 12 · lg 16 · xl 24 · full</span> &nbsp;|&nbsp; Borders: <span class="mono" style="color:var(--cyan300)">1px · 2px</span></p>
+  </div>
+</section>
+
+<!-- ELEVATION & GLASS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">06 · Elevation &amp; Glass</div>
+    <h2 class="sec-title">Depth for dark backgrounds</h2>
+    <p class="sec-sub">Shadows tuned so they don't wash out on black, plus the canonical glass recipe: fill 6% + stroke 12% + blur 24.</p>
+    <div class="el-grid">
+      <div class="el-tile" style="box-shadow:0 1px 2px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.25)">SM</div>
+      <div class="el-tile" style="box-shadow:var(--el-md)">MD</div>
+      <div class="el-tile" style="box-shadow:var(--el-lg)">LG</div>
+      <div class="el-tile glass" style="border-radius:12px">Glass · blur 24</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">07 · Components</div>
+    <h2 class="sec-title">UI building blocks</h2>
+    <p class="sec-sub">100% derived from tokens. Primary cyan for action, Secondary glass for alternatives, Ghost for tertiary. Primary hover adds Glow/Accent.</p>
+    <div class="board">
+      <div class="card">
+        <h4 style="margin-bottom:16px;font-weight:500">Buttons</h4>
+        <div class="btn-row">
+          <button class="btn btn-primary">Book a call</button>
+          <button class="btn btn-secondary">View cases</button>
+          <button class="btn btn-ghost">Learn more →</button>
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="margin-bottom:16px;font-weight:500">Badges &amp; field</h4>
+        <div class="btn-row" style="margin-bottom:14px">
+          <span class="badge badge-accent">24/7</span>
+          <span class="badge badge-glassb">Custom AI</span>
+          <span class="badge badge-accent">In production</span>
+        </div>
+        <label style="font-size:13px;color:var(--g400)">Work email</label>
+        <input class="input" placeholder="you@company.com">
+      </div>
+      <div class="card">
+        <div class="stat">70%</div>
+        <div class="stat-label">average reduction in operating costs</div>
+      </div>
+      <div class="card">
+        <div class="stat">3–6</div>
+        <div class="stat-label">weeks from kickoff to production</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">08 · Voice &amp; tone</div>
+    <h2 class="sec-title">How Kinetik sounds</h2>
+    <p class="sec-sub">We talk like engineers who understand the business: clear about the outcome, honest about the how, with no AI hype.</p>
+    <div class="voice-grid">
+      <div class="voice-card yes">
+        <h4 style="color:var(--emerald);font-weight:500">✓ Do</h4>
+        <p>"We automate your back-office and ship it to production in 3–6 weeks."</p>
+        <p>"We map your workflows and tackle the highest-ROI one first."</p>
+        <p style="color:var(--g400)">Short sentences. Action verbs. Concrete numbers.</p>
+      </div>
+      <div class="voice-card no">
+        <h4 style="color:var(--red);font-weight:500">✕ Don't</h4>
+        <p>"Harness the revolutionary power of cutting-edge AI."</p>
+        <p>"Synergistic solutions powered by next-generation AI."</p>
+        <p style="color:var(--g400)">Empty buzzwords, superlatives, promises with no metric.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">09 · Applications</div>
+    <h2 class="sec-title">The brand in action</h2>
+    <p class="sec-sub">Ad pieces built with the system: dark base, a cyan glow that stops the scroll, a clear CTA.</p>
+    <div class="board">
+      <div class="ad dark">
+        <span class="badge badge-accent">AI Consulting</span>
+        <h3>Stop paying for advice no one executes.</h3>
+        <p>Diagnosis, roadmap and real implementation. We deliver — we don't just advise.</p>
+        <div><button class="btn btn-primary">Book your diagnosis</button></div>
+      </div>
+      <div class="ad accent">
+        <span class="badge" style="background:rgba(5,5,7,.18);color:#050507">Result</span>
+        <h3>70% lower costs.<br>24/7, no breaks.</h3>
+        <p>AI agents that do real work, end to end.</p>
+        <div><button class="btn" style="background:#050507;color:#22D3EE">See how →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- DOWNLOADS -->
+<section id="downloads">
+  <div class="wrap">
+    <div class="eyebrow">10 · Downloads</div>
+    <h2 class="sec-title">Brand assets</h2>
+    <p class="sec-sub">Logos in SVG (vector, scales losslessly) and developer-ready tokens. Right-click &rarr; save, or use the links.</p>
+    <div class="board">
+      <div class="card">
+        <h4 style="margin-bottom:14px;font-weight:500">Logo</h4>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="logo/kinetik-logo-primary.svg" download>Primary</a>
+          <a class="btn btn-secondary" href="logo/kinetik-logo-inverse.svg" download>No tile</a>
+          <a class="btn btn-secondary" href="logo/kinetik-logo-onlight.svg" download>On light</a>
+          <a class="btn btn-secondary" href="logo/kinetik-icon.svg" download>Mark</a>
+          <a class="btn btn-ghost" href="logo/kinetik-logo-mono.svg" download>Monochrome</a>
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="margin-bottom:14px;font-weight:500">Tokens</h4>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="kinetik-tokens.css" download>tokens.css</a>
+          <a class="btn btn-secondary" href="kinetik-tokens.json" download>tokens.json</a>
+        </div>
+        <p style="color:var(--g400);font-size:13px;margin-top:14px">Semantic CSS variables + JSON for Figma/Tailwind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mono" style="letter-spacing:.12em;color:var(--cyan400)">KINETIK STUDIO</div>
+    <p style="margin-top:8px">Brand Manual &amp; Design System v1.0 · © 2026 Kinetik Studio. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

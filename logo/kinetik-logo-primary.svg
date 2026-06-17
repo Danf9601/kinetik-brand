@@ -1,0 +1,11 @@
+<svg width="320" height="64" viewBox="0 0 320 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kinetik Studio">
+  <!-- Primary lockup · dark-first (use on bg/base #050507) -->
+  <g transform="translate(8,8)">
+    <rect width="48" height="48" rx="12" fill="#14141B" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <rect x="13" y="11.5" width="5.5" height="25" rx="2.75" fill="#F4F4F8"/>
+    <path d="M19 24 L33.5 12.5" stroke="#22D3EE" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M19 24 L33.5 35.5" stroke="#F4F4F8" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="36.5" cy="11.5" r="2.6" fill="#67E8F9"/>
+  </g>
+  <text x="72" y="41" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="30" font-weight="700" letter-spacing="-0.5" fill="#F4F4F8">kinetik<tspan fill="#8B8B9E" font-weight="500">&#160;studio</tspan></text>
+</svg>
